@@ -1,0 +1,17 @@
+services:
+  trel:
+    build:
+      context: ./trel
+    ports:
+      - "7860:7860"
+    container_name: container_trel
+    environment:
+      - FRONTEND_IP=0.0.0.0
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./trel:/usr/src/app
+      - /models:/models
+      - /tmp:/tmp
+    runtime: nvidia
+    restart: unless-stopped  
+
